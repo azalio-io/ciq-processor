@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-CIQ Processor is a Java 8 Maven project that validates Nokia CIQ (Configuration Input Questionnaire) Excel workbooks against YAML-defined rules, produces validation reports (JSON/HTML/Excel), and on success generates per-scope JSON files for **mop-generator-utility**. It also generates blank CIQ templates from YAML rules.
+CIQ Processor is a Java 17 Maven project that validates Nokia CIQ (Configuration Input Questionnaire) Excel workbooks against YAML-defined rules, produces validation reports (JSON/HTML/Excel), and on success generates per-scope JSON files for **mop-generator-utility**. It also generates blank CIQ templates from YAML rules.
 
 ## Build & Test
 
@@ -63,7 +63,7 @@ The pipeline flows: **YAML rules -> Excel reader -> Validation engine -> Reports
 
 ## Key Conventions
 
-- Java 8 source/target (no lambdas beyond what Java 8 supports)
+- Java 17 source/target (existing code is Java 8 style; new code may use Java 17 features)
 - Tests are integration tests that use `Assume.assumeTrue` to skip when local CIQ Excel files aren't present
 - Column matching is case-insensitive and underscore/space-insensitive throughout
 - Report filenames are controlled by `report_output.filename` in the YAML rules with `{nodeType}` and `{activity}` placeholders
